@@ -403,7 +403,7 @@ end
         @test passes(cfg(); mode)
     end
     # the flat constellation route
-    withenv("SPACEAGORA_RHS_EXECUTION_MODE" => "flat") do
+    SpaceAGORA.ParallelProfiles.with_forced_plan(; rhs_mode=:flat_constellation_effector_queue) do
         @test refuses(() -> SpaceAGORA.run_simulation(cfg()), r"flat")
     end
     # articulated joints, compliant attachments and the cloth robot arm on a scene-owned spacecraft
